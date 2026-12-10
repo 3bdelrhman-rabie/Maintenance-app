@@ -1,6 +1,6 @@
 package com.repairshop.core.data.sync
 
-import com.repairshop.app.data.sync.GoogleDriveClient
+import com.repairshop.core.data.sync.GoogleDriveClient
 import javax.inject.Inject
 import javax.inject.Singleton
 

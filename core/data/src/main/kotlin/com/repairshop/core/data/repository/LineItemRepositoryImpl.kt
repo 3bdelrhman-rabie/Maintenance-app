@@ -29,8 +29,8 @@ class LineItemRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getTotalCostByServiceRecord(serviceRecordId: Long): Double {
-        return dao.getTotalByRecordId(serviceRecordId) ?: 0.0
+    override suspend fun getTotalCostByServiceRecord(serviceRecordId: Long): Long {
+        return dao.getTotalByRecordId(serviceRecordId) ?: 0L
     }
 
     override suspend fun create(lineItem: LineItem): Long {

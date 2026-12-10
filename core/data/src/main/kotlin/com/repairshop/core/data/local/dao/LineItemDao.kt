@@ -15,8 +15,8 @@ interface LineItemDao {
     @Query("SELECT * FROM line_items WHERE recordId = :recordId ORDER BY createdAt ASC")
     fun observeByRecordId(recordId: Long): Flow<List<LineItemEntity>>
 
-    @Query("SELECT SUM(unitPrice * quantity) FROM line_items WHERE recordId = :recordId")
-    suspend fun getTotalByRecordId(recordId: Long): Double?
+    @Query("SELECT SUM(unitPriceMinorUnits * quantity) FROM line_items WHERE recordId = :recordId")
+    suspend fun getTotalByRecordId(recordId: Long): Long?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(lineItem: LineItemEntity): Long

@@ -10,7 +10,7 @@ interface LineItemRepository {
 
     fun observeByServiceRecord(serviceRecordId: Long): Flow<List<LineItem>>
 
-    suspend fun getTotalCostByServiceRecord(serviceRecordId: Long): Double
+    suspend fun getTotalCostByServiceRecord(serviceRecordId: Long): Long
 
     suspend fun create(lineItem: LineItem): Long
 

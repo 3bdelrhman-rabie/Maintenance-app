@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
@@ -50,6 +50,8 @@ dependencies {
     // Kotlin
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
@@ -71,6 +73,8 @@ dependencies {
 
     // Google Drive API
     implementation(libs.google.api.drive)
+    implementation(libs.google.api.client.android)
+    implementation(libs.google.auth)
 
     // Testing
     testImplementation(libs.junit)

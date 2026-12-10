@@ -13,7 +13,7 @@ interface PaymentRepository {
 
     fun observeByDateRange(startDate: LocalDate, endDate: LocalDate): Flow<List<Payment>>
 
-    suspend fun getTotalByServiceRecord(serviceRecordId: Long): Double
+    suspend fun getTotalByServiceRecord(serviceRecordId: Long): Long
 
     suspend fun create(payment: Payment): Long
 

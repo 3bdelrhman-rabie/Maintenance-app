@@ -40,8 +40,8 @@ class PaymentRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getTotalByServiceRecord(serviceRecordId: Long): Double {
-        return dao.getTotalByRecordId(serviceRecordId) ?: 0.0
+    override suspend fun getTotalByServiceRecord(serviceRecordId: Long): Long {
+        return dao.getTotalByRecordId(serviceRecordId) ?: 0L
     }
 
     override suspend fun create(payment: Payment): Long {

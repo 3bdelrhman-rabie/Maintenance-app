@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
@@ -67,6 +67,7 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/DEPENDENCIES"
         }
     }
 }
@@ -79,6 +80,8 @@ dependencies {
     // Kotlin
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
@@ -92,6 +95,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
@@ -100,8 +104,9 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
+    implementation(libs.hilt.work)
     ksp(libs.hilt.compiler)
-    ksp("androidx.hilt:hilt-compiler:1.2.0")
+    ksp(libs.hilt.compiler.ext)
 
     // Room
     implementation(libs.room.runtime)
@@ -110,7 +115,6 @@ dependencies {
 
     // WorkManager
     implementation(libs.work.runtime.ktx)
-    implementation(libs.hilt.work)
 
     // Media3
     implementation(libs.media3.exoplayer)
@@ -124,11 +128,11 @@ dependencies {
 
     // Google Services
     implementation(libs.google.api.drive)
+    implementation(libs.google.api.client.android)
     implementation(libs.google.auth)
 
     // Image Loading
     implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
 
     // Testing
     testImplementation(libs.junit)

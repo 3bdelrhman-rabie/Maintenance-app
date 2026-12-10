@@ -25,11 +25,11 @@ interface PaymentDao {
     @Query("SELECT * FROM payments WHERE method = :method ORDER BY paidAt DESC")
     fun observeByMethod(method: String): Flow<List<PaymentEntity>>
 
-    @Query("SELECT SUM(amount) FROM payments WHERE recordId = :recordId")
-    suspend fun getTotalByRecordId(recordId: Long): Double?
+    @Query("SELECT SUM(amountMinorUnits) FROM payments WHERE recordId = :recordId")
+    suspend fun getTotalByRecordId(recordId: Long): Long?
 
-    @Query("SELECT SUM(amount) FROM payments WHERE paidAt >= :startTimestamp AND paidAt <= :endTimestamp")
-    suspend fun getTotalByDateRange(startTimestamp: Long, endTimestamp: Long): Double?
+    @Query("SELECT SUM(amountMinorUnits) FROM payments WHERE paidAt >= :startTimestamp AND paidAt <= :endTimestamp")
+    suspend fun getTotalByDateRange(startTimestamp: Long, endTimestamp: Long): Long?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(payment: PaymentEntity): Long

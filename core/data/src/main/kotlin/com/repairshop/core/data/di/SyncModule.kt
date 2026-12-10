@@ -1,7 +1,7 @@
 package com.repairshop.core.data.di
 
 import android.content.Context
-import com.repairshop.app.data.sync.GoogleDriveClient
+import com.repairshop.core.data.sync.GoogleDriveClient
 import com.repairshop.core.data.sync.DriveSync
 import com.repairshop.core.data.sync.DriveSyncImpl
 import dagger.Binds
