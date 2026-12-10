@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.ksp)
 }
 
 java {
@@ -11,10 +10,6 @@ java {
 dependencies {
     // Kotlin
     implementation(libs.kotlin.stdlib)
-
-    // Hilt
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
 
     // Testing
     testImplementation(libs.junit)
