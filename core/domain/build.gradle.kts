@@ -10,6 +10,9 @@ java {
 dependencies {
     // Kotlin
     implementation(libs.kotlin.stdlib)
+    
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1")
 
     // Testing
     testImplementation(libs.junit)
